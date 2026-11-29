@@ -364,10 +364,80 @@ a.xr:hover{color:var(--c-prim)}
 .q-off{display:none!important}
 body.dz main section:not(#tratamento){display:none}
 @media print{.hp-tools,.sec-idx,.toc-doses{display:none!important}}
+
+/* === v6 · componentes e capítulos === */
+.prova{margin:14px 0 6px;border:1px solid #c9d6e2;border-radius:var(--r);background:#f4f7fa;overflow:hidden}
+.prova>summary{list-style:none;cursor:pointer;padding:10px 16px;display:flex;align-items:center;gap:10px;font:700 11px/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c-clin)}
+.prova>summary::-webkit-details-marker{display:none}
+.prova>summary::before{content:"Prova";flex:none;font-size:9.5px;letter-spacing:.14em;padding:3px 8px;border-radius:999px;background:var(--c-clin);color:#fff}
+.prova>summary::after{content:"+";margin-left:auto;font:600 18px/1 'DM Mono',monospace;color:var(--ink-faint);transition:transform .2s}
+.prova[open]>summary::after{transform:rotate(45deg)}
+.prova-c{padding:10px 16px 14px;border-top:1px dashed #c9d6e2;font-size:13.5px;line-height:1.5;color:var(--ink-soft)}
+.prova-c ul{list-style:none;padding:0;margin:0}
+.prova-c li{position:relative;padding:3px 0 3px 16px}
+.prova-c li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--c-clin);opacity:.55}
+.prova-c b{color:var(--ink)}
+.prova-c p{margin:0 0 6px}
+.box.mudou{background:#eef4f3;border-color:#a9c7c1;--bx-color:var(--c-prim)}.box.mudou .box-label{background:var(--c-prim)}
+.box.mudou .was{color:var(--ink-mute);text-decoration:line-through;text-decoration-color:rgba(84,91,105,.45)}
+.fig{margin:16px 0;border:1px solid var(--line);border-radius:var(--r);background:var(--paper);overflow:hidden;break-inside:avoid}
+.fig>svg,.fig>img{display:block;width:100%;height:auto;cursor:zoom-in}
+.fig>svg{max-width:560px;margin:0 auto}
+.fig>img{background:#111}
+.fig figcaption{font-size:12.5px;line-height:1.45;color:var(--ink-mute);padding:9px 14px 10px;border-top:1px solid var(--line-soft);background:var(--paper-tint)}
+.fig figcaption b{color:var(--ink)}
+.fig-src{display:block;margin-top:3px;font:500 10.5px/1.35 'DM Mono',ui-monospace,monospace;color:var(--ink-faint);overflow-wrap:anywhere}
+.fig svg text{font-family:'DM Sans',system-ui,sans-serif;font-size:13px;fill:var(--ink)}
+.fig svg .t-s{font-size:11px;fill:var(--ink-mute)}
+.fig svg .t-b{font-weight:700}
+.fig svg .t-w{fill:#fff;font-weight:700}
+.fig svg .n{fill:var(--paper-tint);stroke:var(--line-strong);stroke-width:1.2}
+.fig svg .n-q{fill:#f1f5fc;stroke:#9fb6dc;stroke-width:1.2}
+.fig svg .n-a{fill:#f1f7ed;stroke:#9dbb89;stroke-width:1.2}
+.fig svg .n-d{fill:#fbf0f0;stroke:#d99a9a;stroke-width:1.2}
+.fig svg .n-k{fill:var(--ink);stroke:var(--ink)}
+.fig svg .ln{fill:none;stroke:var(--ink-mute);stroke-width:1.4}
+.fig svg .ln-d{fill:none;stroke:var(--ank-dgr);stroke-width:1.6}
+.fig svg .ax{fill:none;stroke:var(--ink-faint);stroke-width:1}
+.fig svg .gr{fill:none;stroke:var(--line);stroke-width:1}
+.fig-z{position:fixed;inset:0;z-index:300;background:rgba(14,17,22,.94);overflow:auto;-webkit-overflow-scrolling:touch;display:grid;place-items:center;padding:12px;cursor:zoom-out}
+.fig-z>div{background:var(--paper);border-radius:8px;width:100%;max-width:1400px}
+.fig-z.x2{place-items:start}.fig-z.x2>div{width:230%;max-width:none}
+.fig-z svg,.fig-z img{display:block;width:100%;height:auto}
+.fig-zx{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:301;width:40px;height:40px;border-radius:50%;border:0;background:#f0eee5;color:#0e1116;font:700 20px/1 'DM Sans',system-ui,sans-serif;cursor:pointer}
+.tblw{margin:14px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:var(--r);background:var(--paper)}
+table.tb{border-collapse:collapse;width:100%;min-width:560px;font-size:13px;line-height:1.4}
+table.tb th{font:700 10.5px/1.2 'DM Sans',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--ink-mute);background:var(--paper-tint);padding:9px 12px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+table.tb td{padding:8px 12px;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--ink-soft)}
+table.tb tr:last-child td{border-bottom:0}
+table.tb td:first-child,table.tb th:first-child{position:sticky;left:0;background:var(--paper);font-weight:600;color:var(--ink);box-shadow:1px 0 0 var(--line)}
+table.tb th:first-child{background:var(--paper-tint)}
+.capbar{display:none}
+@media screen{
+body.cap:not(.cap-all) .c-off{display:none!important}
+body.cap{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
+body.cap .capbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:95;align-items:stretch;background:rgba(13,17,23,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#f0eee5;padding-bottom:env(safe-area-inset-bottom,0px)}
+body.cap .to-top{bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+.capbar button{flex:1 1 0;min-width:0;border:0;background:none;color:inherit;padding:11px 12px 12px;font:600 12px/1.2 'DM Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.capbar button:disabled{opacity:.28;cursor:default}
+.capbar .cb-p{text-align:left}.capbar .cb-n{text-align:right}
+.capbar .cb-m{flex:0 0 auto;max-width:44%;text-align:center;font-weight:700;color:#d4b94a}
+.capbar small{display:block;font:500 9.5px/1.2 'DM Mono',ui-monospace,monospace;letter-spacing:.08em;color:#9fa298;margin-bottom:2px}
+.capbar i{position:absolute;left:0;top:0;height:2px;width:0;background:#d4b94a}
+.cap-menu{position:fixed;left:8px;right:8px;bottom:calc(60px + env(safe-area-inset-bottom,0px));z-index:96;max-width:440px;margin:0 auto;background:#161b22;color:#f0eee5;border-radius:14px;padding:6px;box-shadow:0 20px 40px -10px rgba(0,0,0,.5)}
+.cap-menu a{display:flex;gap:10px;align-items:baseline;padding:10px 12px;border-radius:9px;font:500 14px/1.2 'DM Sans',system-ui,sans-serif}
+.cap-menu a b{font:600 11px/1 'DM Mono',ui-monospace,monospace;color:#d4b94a;width:16px}
+.cap-menu a.on{background:rgba(212,185,74,.14)}
+.cap-menu a:hover{background:rgba(255,255,255,.07)}
+.cap-menu hr{border:0;border-top:1px solid rgba(255,255,255,.1);margin:4px 8px}
+body.cap .toc-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+body.cap .toc-chip.on .toc-chip-num{color:#d4b94a}
+}
+@media print{.capbar,.cap-menu,.fig-z,.fig-zx{display:none!important}.prova>summary::after{display:none}}
 </style>
 </head>
 <body>
-<header class="header"><div class="header-row"><div class="h-mark">R</div><div class="h-titles"><div class="h-title">Reanimação e Transição Neonatal · Pocket Handbook</div><div class="h-sub">Elite edition · Neonatologia · PD01</div></div><div class="h-author">@dr.lorencato</div><div class="h-edition">v5.2</div></div></header>
+<header class="header"><div class="header-row"><div class="h-mark">R</div><div class="h-titles"><div class="h-title">Reanimação e Transição Neonatal · Pocket Handbook</div><div class="h-sub">Elite edition · Neonatologia · PD01</div></div><div class="h-author">@dr.lorencato</div><div class="h-edition">v6</div></div></header>
 <nav class="toc"><div class="toc-inner"><!--hp-f2--><span class="hp-tools"><input class="hp-q" type="search" placeholder="Buscar no HP" aria-label="Buscar no HP"><button class="hp-b hp-dz" type="button" aria-pressed="false">Só doses</button><button class="hp-b hp-op" type="button" aria-pressed="false">Abrir tudo</button><span class="hp-n" aria-live="polite"></span></span><!--/hp-f2--><a href="#pocket" class="toc-chip"><span class="toc-chip-num">0</span>Pocket</a><a href="#redflags" class="toc-chip"><span class="toc-chip-num">A</span>Red Flags</a><a href="#approach" class="toc-chip"><span class="toc-chip-num">B</span>Apresentação</a><a href="#primarias" class="toc-chip"><span class="toc-chip-num">C</span>Entidades</a><a href="#secundarias" class="toc-chip"><span class="toc-chip-num">D</span>Secundárias</a><a href="#algoritmo" class="toc-chip"><span class="toc-chip-num">E</span>Algoritmo</a><a href="#tratamento" class="toc-chip"><span class="toc-chip-num">F</span>Tratamento</a><!--hp-f2--><a href="#f2" class="toc-chip toc-doses"><span class="toc-chip-num">Rx</span>Doses</a><!--/hp-f2--><a href="#pitfalls" class="toc-chip"><span class="toc-chip-num">G</span>Pitfalls</a><a href="#pearls" class="toc-chip"><span class="toc-chip-num">H</span>Pearls</a></div></nav>
 <main>
 <div class="wrap">
@@ -376,7 +446,7 @@ body.dz main section:not(#tratamento){display:none}
 <div class="hero-tag">Pediatria · Neonatologia · PD01 · Sala de parto</div>
 <h1>Reanimação e Transição Neonatal<br><em>o minuto de ouro, do clampeamento à adrenalina</em></h1>
 <p class="hero-lead">Da fisiologia da transição (aeração pulmonar, queda da resistência vascular pulmonar e clampeamento fisiológico do cordão) ao RN que não respira: estímulo tátil antes do clampeamento, passos iniciais em 30 segundos, VPP em ar ambiente no ≥34 semanas e com O2 a 60% no &lt;34 semanas (Diretrizes SBP 2026), ações corretivas, máscara laríngea, intubação, massagem 3:1 e adrenalina pela veia umbilical; termorregulação, mecônio, hérnia diafragmática, pneumotórax, hipovolemia, prematuridade extrema e reconhecimento da encefalopatia hipóxico-isquêmica elegível à hipotermia terapêutica.</p>
-<div class="hero-sig">Compilação clínica por <b>@dr.lorencato</b> · Elite Edition v5.2 · status clinical_review · fontes conferidas em 2026-10-26</div>
+<div class="hero-sig">Compilação clínica por <b>@dr.lorencato</b> · Elite Edition v6 · status clinical_review · fontes conferidas em 2026-10-26</div>
 </div>
 
 <div id="pocket" class="pocket">
@@ -490,7 +560,7 @@ body.dz main section:not(#tratamento){display:none}
 <div class="quick"><div class="quick-label">Quick view · 30 segundos</div><div class="quick-body">Vigoroso: <b>clampeamento ≥60 s</b> coberto por plástico estéril e campo aquecido sobre o abdome materno. <b>32–33 sem</b> podem ficar em pele a pele com monitorização contínua; <b>&lt;32 sem vão sempre à mesa</b>: saco plástico sem secar o corpo, touca dupla, monitor e oxímetro nos passos iniciais. Desconforto com FC ≥100: <b>CPAP 5–6 cmH2O</b>; apneia/FC &lt;100: <b>VPP com Peça-T e O2 60%</b>.</div></div>
 <ul class="bullets">
 <li><b>Equipe:</b> 2–3 profissionais, um pediatra apto a todos os procedimentos; equipe e material próprios para cada gemelar.</li>
-<li><b>Ordenha de cordão</b> só ≥28 sem; contraindicada &lt;28 sem (excesso de hemorragia peri-intraventricular grave (hemorragia peri-intraventricular grave no ensaio PREMOD2)lt;28 sem em ensaio randomizado de 23–31 sem).</li>
+<li><b>Ordenha de cordão</b> só ≥28 sem; contraindicada &lt;28 sem: ensaio randomizado com 540 RN de 23–31 sem mostrou mais hemorragia peri-intraventricular grave abaixo de 28 sem.</li>
 <li><b>Interface:</b> máscara facial ou cânula; máscara laríngea não estudada &lt;34 sem (menor tamanho no Brasil: nº 1, 2–5 kg).</li>
 <li><b>Surfactante</b>: não é rotina na sala de parto; indicado nas primeiras 2 h conforme desconforto, depois da estabilização (tema do PD02).</li>
 </ul>
@@ -534,6 +604,7 @@ body.dz main section:not(#tratamento){display:none}
 <div class="card-head"><div class="card-eyebrow"><span class="card-num">C.1</span> Transição</div><h3>Transição cardiorrespiratória e RN vigoroso <span class="ank ank-hy">HIGH-YIELD</span></h3><div class="card-sub">A troca da placenta pelo pulmão em menos de um minuto</div></div>
 <div class="card-body">
 <div class="quick"><div class="quick-label">Quick view · 30 segundos</div><div class="quick-body">Ao nascer, o pulmão cheio de líquido precisa ser aerado para que a <b>resistência vascular pulmonar caia</b>, o fluxo pulmonar aumente e o retorno venoso pulmonar passe a encher o ventrículo esquerdo no lugar do sangue umbilical. Quem respira antes do clampeamento faz essa troca sem perder pré-carga. Por isso, no RN vigoroso: <b>clampeamento ≥60 s, pele a pele, normotermia e amamentação na primeira hora</b>.</div></div>
+<figure class="fig" id="fig-c1"><svg viewBox="0 0 400 362" role="img" aria-labelledby="fig-c1-t"><title id="fig-c1-t">Manejo do cordão umbilical conforme a vitalidade e a idade gestacional</title><defs><marker id="fig-c1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs><rect class="n-q" x="8" y="8" width="384" height="31" rx="7"/><text x="18" y="29" class="t-b">Respira ou chora e tem tônus em flexão?</text><path class="ln" d="M200 39V50H102V59" marker-end="url(#fig-c1-m)"/><path class="ln" d="M200 39V50H298V59" marker-end="url(#fig-c1-m)"/><rect class="n-a" x="8" y="61" width="188" height="182" rx="7"/><text x="18" y="80" class="t-s t-b">SIM</text><text x="18" y="97" class="t-b">Clampear com ≥60 s</text><text x="18" y="114">Em qualquer idade</text><text x="18" y="131">gestacional. &lt;34 sem:</text><text x="18" y="148">coberto por plástico e</text><text x="18" y="165">campo aquecido enquanto</text><text x="18" y="182">espera.</text><rect class="n" x="204" y="61" width="188" height="182" rx="7"/><text x="214" y="80" class="t-s t-b">NÃO</text><text x="214" y="97" class="t-b">Estímulo tátil no dorso,</text><text x="214" y="114" class="t-b">~15 s</text><text x="214" y="131">Com o cordão intacto.</text><text x="214" y="148">Respirou: clampear com</text><text x="214" y="165">≥60 s.</text><text x="214" y="182">Não respirou: clampear e</text><text x="214" y="199">levar à mesa; se ≥28 sem,</text><text x="214" y="216">a ordenha do cordão</text><text x="214" y="233">intacto é opção.</text><rect class="n-d" x="8" y="253" width="188" height="99" rx="7"/><text x="18" y="274" class="t-b">Clampeamento imediato</text><text x="18" y="291">Descolamento prematuro de</text><text x="18" y="308">placenta, placenta prévia</text><text x="18" y="325">com sangramento, nó</text><text x="18" y="342">verdadeiro de cordão.</text><rect class="n-d" x="204" y="253" width="188" height="99" rx="7"/><text x="214" y="274" class="t-b">Ordenha contraindicada</text><text x="214" y="291">Abaixo de 28 semanas:</text><text x="214" y="308">mais hemorragia peri-</text><text x="214" y="325">intraventricular grave.</text></svg><figcaption><b>Fig. C.1</b> Manejo do cordão umbilical conforme a vitalidade ao nascer e a idade gestacional. <span class="fig-src">Elaboração própria, a partir das Diretrizes de Reanimação Neonatal da SBP (2026).</span></figcaption></figure>
 <div class="disease">
 <div class="disease-head"><div class="disease-name">Transição normal ao nascimento — RN vigoroso</div><div class="disease-tag">CID-10 Z38.0 · nascido vivo, único, hospitalar <span class="ev ev-sbr">SBP 2026</span> <span class="ev ev-eular">ILCOR 2024</span></div></div>
 <div class="disease-body"><div class="disease-rows">
@@ -572,6 +643,7 @@ body.dz main section:not(#tratamento){display:none}
 <div class="card-head"><div class="card-eyebrow"><span class="card-num">C.2</span> RN deprimido</div><h3>RN deprimido ao nascer: apneia primária, secundária e asfixia ao nascer <span class="ank ank-dec">DECISION</span></h3><div class="card-sub">O algoritmo até a VPP por cânula: onde se resolvem 99% das reanimações</div></div>
 <div class="card-body">
 <div class="quick"><div class="quick-label">Quick view · 30 segundos</div><div class="quick-body">Sem respiração regular ou com hipotonia: estímulo tátil, clampeamento, passos iniciais em 30 s e, persistindo apneia, respiração irregular ou <b>FC &lt;100 bpm, VPP no minuto de ouro</b>. A FC é o termômetro: sobe em 15–30 s se a ventilação chega ao alvéolo. <b>Falha = técnica</b> até prova em contrário; depois, interface alternativa.</div></div>
+<figure class="fig" id="fig-c2"><svg viewBox="0 0 400 374" role="img" aria-labelledby="fig-c2-t"><title id="fig-c2-t">Curva da SpO2 pré-ductal alvo nos primeiros 10 minutos de vida</title><defs><marker id="fig-c2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs><path class="gr" d="M44 232H388"/><text x="38" y="236" class="t-s" text-anchor="end">50</text><path class="gr" d="M44 190H388"/><text x="38" y="194" class="t-s" text-anchor="end">60</text><path class="gr" d="M44 148H388"/><text x="38" y="152" class="t-s" text-anchor="end">70</text><path class="gr" d="M44 106H388"/><text x="38" y="110" class="t-s" text-anchor="end">80</text><path class="gr" d="M44 64H388"/><text x="38" y="68" class="t-s" text-anchor="end">90</text><path class="gr" d="M44 22H388"/><text x="38" y="26" class="t-s" text-anchor="end">100</text><path class="gr" d="M78 232V236"/><text x="78" y="249" class="t-s" text-anchor="middle">1</text><path class="gr" d="M113 232V236"/><text x="113" y="249" class="t-s" text-anchor="middle">2</text><path class="gr" d="M147 232V236"/><text x="147" y="249" class="t-s" text-anchor="middle">3</text><path class="gr" d="M182 232V236"/><text x="182" y="249" class="t-s" text-anchor="middle">4</text><path class="gr" d="M216 232V236"/><text x="216" y="249" class="t-s" text-anchor="middle">5</text><path class="gr" d="M388 232V236"/><text x="388" y="249" class="t-s" text-anchor="middle">10</text><path class="ax" d="M44 22V232H388"/><polygon points="113,148 147,127 182,106 216,85 388,43 388,85 216,106 182,127 147,148 113,169" fill="#9dbb89" fill-opacity=".45" stroke="#6f9659" stroke-width="1.2"/><path d="M113 169V148" stroke="#4f7a3a" stroke-width="2.4"/><text x="113" y="142" class="t-s t-b" text-anchor="middle">65–70</text><path d="M147 148V127" stroke="#4f7a3a" stroke-width="2.4"/><text x="147" y="121" class="t-s t-b" text-anchor="middle">70–75</text><path d="M182 127V106" stroke="#4f7a3a" stroke-width="2.4"/><text x="182" y="100" class="t-s t-b" text-anchor="middle">75–80</text><path d="M216 106V85" stroke="#4f7a3a" stroke-width="2.4"/><text x="216" y="79" class="t-s t-b" text-anchor="middle">80–85</text><path d="M388 85V43" stroke="#4f7a3a" stroke-width="2.4"/><text x="384" y="37" class="t-s t-b" text-anchor="end">85–95</text><text x="261" y="43" class="t-s" text-anchor="middle">acima do alvo: reduzir o O2</text><text x="292" y="165" class="t-s" text-anchor="middle">abaixo do alvo: aumentar o O2</text><path class="ln-d" d="M78 232V198" stroke-dasharray="4 3"/><text x="84" y="211" class="t-s t-b">VPP iniciada</text><text x="84" y="224" class="t-s">até 60 s</text><text x="216" y="266" class="t-s" text-anchor="middle">minutos de vida</text><text x="10" y="14" class="t-s">SpO2 pré-ductal (%)</text><rect class="n" x="8" y="282" width="384" height="82" rx="7"/><text x="18" y="303" class="t-b">Como usar</text><text x="18" y="320">Sensor no pulso radial direito. O2 inicial: 21% se ≥34</text><text x="18" y="337">sem; 60% se &lt;34 sem. Ajustar em passos de 20% a cada 30</text><text x="18" y="354">s, até a SpO2 entrar na faixa.</text></svg><figcaption><b>Fig. C.2</b> SpO2 pré-ductal alvo por minuto de vida. A faixa verde é o alvo; a cor da pele não entra na decisão. <span class="fig-src">Elaboração própria, a partir das Diretrizes de Reanimação Neonatal da SBP (2026).</span></figcaption></figure>
 <div class="disease">
 <div class="disease-head"><div class="disease-name">Depressão respiratória ao nascer · asfixia ao nascer</div><div class="disease-tag">CID-10 P21.0 · P21.1 (P21 existe na CID-10 OMS/DATASUS; foi excluído do ICD-10-CM) <span class="ev ev-sbr">SBP 2026</span> <span class="ev ev-eular">ILCOR 2025</span></div></div>
 <div class="disease-body"><div class="disease-rows">
@@ -590,7 +662,7 @@ body.dz main section:not(#tratamento){display:none}
 <div class="score-row"><div class="score-grade">FC</div><div class="score-desc">0 ausente · 1 &lt;100 bpm · 2 ≥100 bpm</div></div>
 <div class="score-row"><div class="score-grade">Respiração</div><div class="score-desc">0 ausente · 1 irregular, fraca, choro débil · 2 regular, choro forte</div></div>
 <div class="score-row"><div class="score-grade">Tônus</div><div class="score-desc">0 flácido · 1 alguma flexão · 2 movimentos ativos</div></div>
-<div class="score-row"><div class="score-grade">Irritabilidade reflexa</div><div class="score-desc">0 ausente · 1 careta · 2 choro, tosse ou espirro</div></div>
+<div class="score-row"><div class="score-grade">Irritabilidade reflexa</div><div class="score-desc">0 sem resposta · 1 careta · 2 choro ou movimento de retirada (tosse ou espirro contam como resposta plena)</div></div>
 <div class="score-row"><div class="score-grade">Cor</div><div class="score-desc">0 cianose ou palidez · 1 extremidades cianóticas · 2 rosado</div></div>
 </div>
 </div>
@@ -603,6 +675,13 @@ body.dz main section:not(#tratamento){display:none}
 <p>O terceiro elemento é o <b>reflexo trigeminocardíaco</b>: a pressão da máscara sobre a região perioral, inervada pelo trigêmeo, ativa vias do tronco que, pelo vago, causam apneia, bradicardia e fechamento glótico. Em prematuros &lt;33 semanas que respiravam, 54% pararam de respirar após a aplicação da máscara (mediana de 5 s até a apneia, duração de 28 s), com relação inversa à idade gestacional; no termo, a apneia ocorreu em 10% das aplicações, mais na primeira. Daí as recomendações de aplicar a máscara com delicadeza, do queixo para o nariz, com a pegada em "C" e "E" e sem empurrar a face contra a mão — e de reservar a VPP a quem tem FC &lt;100 ou apneia, avaliando com cuidado o RN com respiração apenas irregular.</p>
 </div>
 </details>
+<details class="prova" id="pv-c2"><summary>Para a prova · RN deprimido e Apgar</summary><div class="prova-c"><ul>
+<li><b>Causas de morte neonatal no mundo.</b> Três grupos dominam: complicações da prematuridade, eventos relacionados ao parto (asfixia) e infecções.</li>
+<li><b>Prevenção primária da asfixia.</b> Melhorar a saúde materna, reconhecer risco no pré-natal, ter gente capacitada no parto e reconhecer cedo a complicação obstétrica (SBP 2026).</li>
+<li><b>Por que o Apgar persiste.</b> É simples, rápido e universal; serve para registrar a resposta à reanimação e para estudos populacionais, não para indicar procedimento nem diagnosticar asfixia.</li>
+<li><b>Apgar de 1º minuto.</b> Texto clássico de prova: correlaciona-se com o pH do cordão e indica depressão intraparto, sem relação com desfecho em longo prazo.</li>
+<li><b>Apgar ≤4 no 1º minuto.</b> Texto clássico de prova: associa-se a acidose (pH baixo) e PaCO2 elevada na gasometria de cordão.</li>
+</ul></div></details>
 </div>
 </div>
 
@@ -693,7 +772,7 @@ body.dz main section:not(#tratamento){display:none}
 <div class="card prim" id="c6">
 <div class="card-head"><div class="card-eyebrow"><span class="card-num">C.6</span> Asfixia perinatal com EHI</div><h3>Encefalopatia hipóxico-isquêmica: reconhecer e encaminhar em até 6 horas <span class="ank ank-dec">DECISION</span></h3><div class="card-sub">O papel da sala de parto termina na elegibilidade; o tratamento é da UTI neonatal (PD02)</div></div>
 <div class="card-body">
-<div class="quick"><div class="quick-label">Quick view · 30 segundos</div><div class="quick-body">RN ≥35–36 semanas que precisou de reanimação prolongada: <b>gasometria de cordão ou da 1ª hora</b>, registro preciso do Apgar até 20 min e da VPP, <b>exame neurológico seriado</b> e contato precoce com centro que faça hipotermia. Critérios clássicos: evidência de asfixia (pH ≤7,0 ou BE ≤−16, ou evento sentinela com Apgar ≤5 aos 10 min ou VPP além de 10 min) + encefalopatia moderada a grave antes de 6 h.</div></div>
+<div class="quick"><div class="quick-label">Quick view · 30 segundos</div><div class="quick-body">RN ≥35–36 semanas que precisou de reanimação prolongada: <b>gasometria de cordão ou da 1ª hora</b>, registro preciso do Apgar até 20 min e da VPP, <b>exame neurológico seriado</b> e contato precoce com centro que faça hipotermia. Critérios clássicos: evidência de asfixia (pH ≤7,0 ou BE ≤−16, ou evento sentinela agudo, como descolamento prematuro de placenta, prolapso de cordão ou rotura uterina, com Apgar ≤5 aos 10 min ou VPP além de 10 min) + encefalopatia moderada a grave antes de 6 h.</div></div>
 <div class="disease">
 <div class="disease-head"><div class="disease-name">Encefalopatia hipóxico-isquêmica do RN (asfixia perinatal)</div><div class="disease-tag">CID-10 P91.6 (conferir na tabela DATASUS) <span class="ev ev-cochrane">NICHD 2005</span> <span class="ev ev-eular">ILCOR 2024</span></div></div>
 <div class="disease-body"><div class="disease-rows">
@@ -723,6 +802,14 @@ body.dz main section:not(#tratamento){display:none}
 <p>O resto pertence ao cuidado pós-reanimação: a anotação precisa de tempos (início da VPP, intubação, massagem, doses de adrenalina, FC ≥100), do Apgar ampliado e do resultado da gasometria de cordão é o que permite à equipe da UTI decidir a elegibilidade dentro da janela. Nos países de baixa e média renda, o ensaio HELIX mostrou que resfriar sem estrutura de terapia intensiva não reduz morte ou incapacidade e pode aumentar mortalidade; o ILCOR 2024 sugere hipotermia nesses locais apenas onde houver cuidado neonatal adequado e protocolo idêntico ao dos ensaios.</p>
 </div>
 </details>
+<details class="prova" id="pv-c6"><summary>Para a prova · Asfixia perinatal e EHI</summary><div class="prova-c"><ul>
+<li><b>Fatores maternos.</b> Pré-eclâmpsia/eclâmpsia, infecção, diabetes, hipotensão, doença vascular, doença crônica (pneumopatia, cardiopatia, doença neurológica), drogas e hipoxemia materna pela anestesia.</li>
+<li><b>Fatores placentários.</b> Infarto, fibrose e descolamento prematuro de placenta.</li>
+<li><b>Fatores fetais.</b> Anemia, infecção, cardiopatia, hidropsia, pós-datismo e restrição de crescimento intrauterino (CIUR).</li>
+<li><b>Fatores neonatais.</b> Cardiopatia congênita cianótica, hipertensão pulmonar persistente e choque séptico podem causar asfixia depois do nascimento.</li>
+<li><b>Evento agudo perinatal.</b> A história de descolamento abrupto de placenta ou prolapso de cordão vale como evidência de asfixia ao lado da gasometria.</li>
+<li><b>Gasometria: −15 ou −16.</b> O ensaio NICHD usou pH ≤7,0 ou déficit de base ≥16 mmol/L; apostilas e alguns protocolos escrevem BE ≤−15. Na prova, siga o enunciado; no plantão, o protocolo do serviço.</li>
+</ul></div></details>
 </div>
 </div>
 </section>
@@ -821,6 +908,11 @@ body.dz main section:not(#tratamento){display:none}
 <p>A conversa com a família, sempre que possível antes do nascimento, deve apresentar opções reais (cuidado ativo pleno, prova terapêutica, cuidado de conforto), com números locais, incertezas e o direito de mudar de ideia. Se não houve conversa ou não há certeza sobre a decisão, a regra é reanimar e reavaliar com a família na UTI, porque a retirada de suporte é eticamente equivalente à não instituição e permite decidir com mais informação. A presença dos pais durante a reanimação é razoável quando eles desejam e a instituição permite. Qualquer decisão — inclusive a de não reanimar ou de interromper após ~20 minutos de reanimação avançada sem resposta — deve ser registrada de forma fidedigna no prontuário da mãe e do RN.</p>
 </div>
 </details>
+<details class="prova" id="pv-d1"><summary>Para a prova · Mecônio</summary><div class="prova-c"><ul>
+<li><b>O que é o mecônio.</b> Material estéril, espesso, verde-escuro e sem odor, formado pelo acúmulo de debris no intestino fetal durante o terceiro trimestre.</li>
+<li><b>Composição.</b> Água, células intestinais descamadas, muco, lanugem, bile, líquido amniótico e vérnix caseoso.</li>
+<li><b>Melhor tratamento.</b> É a prevenção: boa assistência ao parto para evitar o sofrimento fetal que leva à eliminação e à aspiração do mecônio.</li>
+</ul></div></details>
 </div>
 </div>
 
@@ -867,6 +959,7 @@ body.dz main section:not(#tratamento){display:none}
 <div class="card prim" id="e1">
 <div class="card-head"><div class="card-eyebrow"><span class="card-num">E.1</span> Fluxograma integrado</div><h3>Reanimação neonatal em sala de parto — SBP 2026 / ILCOR 2025 <span class="ank ank-dec">DECISION</span></h3></div>
 <div class="card-body">
+<figure class="fig" id="fig-e1"><svg viewBox="0 0 400 1025" role="img" aria-labelledby="fig-e1-t"><title id="fig-e1-t">Fluxograma da reanimação neonatal em sala de parto</title><defs><marker id="fig-e1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b7280"/></marker></defs><rect class="n" x="8" y="8" width="384" height="65" rx="7"/><text x="18" y="29" class="t-b">Antes do parto</text><text x="18" y="46">Anamnese materna · material testado · briefing com</text><text x="18" y="63">líder · sala a 23–25 °C</text><path class="ln" d="M200 73L200 93" marker-end="url(#fig-e1-m)"/><rect class="n-q" x="8" y="95" width="384" height="31" rx="7"/><text x="18" y="116" class="t-b">Nasceu: respira ou chora e tem tônus em flexão?</text><path class="ln" d="M200 126V137H102V146" marker-end="url(#fig-e1-m)"/><path class="ln" d="M200 126V137H298V146" marker-end="url(#fig-e1-m)"/><rect class="n-a" x="8" y="148" width="188" height="131" rx="7"/><text x="18" y="167" class="t-s t-b">SIM</text><text x="18" y="184" class="t-b">Clampear com ≥60 s</text><text x="18" y="201">≥34 sem: pele a pele.</text><text x="18" y="218">32–33 sem: pele a pele</text><text x="18" y="235">com monitor. &lt;32 sem:</text><text x="18" y="252">mesa, saco plástico,</text><text x="18" y="269">touca dupla.</text><rect class="n" x="204" y="148" width="188" height="131" rx="7"/><text x="214" y="167" class="t-s t-b">NÃO</text><text x="214" y="184" class="t-b">Estímulo tátil no dorso,</text><text x="214" y="201" class="t-b">~15 s</text><text x="214" y="218">Cordão intacto. Respirou:</text><text x="214" y="235">clampear com ≥60 s. Não</text><text x="214" y="252">respirou: clampear e</text><text x="214" y="269">levar à mesa.</text><path class="ln" d="M200 279L200 299" marker-end="url(#fig-e1-m)"/><text x="206" y="293" class="t-s t-b">sem boa vitalidade</text><rect class="n" x="8" y="301" width="384" height="82" rx="7"/><text x="18" y="322" class="t-b">Passos iniciais em até 30 s</text><text x="18" y="339">Calor (secar se ≥34 sem; saco plástico se &lt;34 sem) ·</text><text x="18" y="356">pescoço em leve extensão · aspirar só se houver</text><text x="18" y="373">obstrução</text><path class="ln" d="M200 383L200 403" marker-end="url(#fig-e1-m)"/><rect class="n-q" x="8" y="405" width="384" height="31" rx="7"/><text x="18" y="426" class="t-b">Apneia, respiração irregular ou FC &lt;100?</text><path class="ln" d="M200 436V447H102V456" marker-end="url(#fig-e1-m)"/><path class="ln" d="M200 436V447H298V456" marker-end="url(#fig-e1-m)"/><rect class="n-d" x="8" y="458" width="188" height="114" rx="7"/><text x="18" y="477" class="t-s t-b">SIM · ATÉ 60 s DE VIDA</text><text x="18" y="494" class="t-b">VPP 30–60/min</text><text x="18" y="511">≥34 sem: ar ambiente. &lt;34</text><text x="18" y="528">sem: O2 60%. Monitor</text><text x="18" y="545">cardíaco e oxímetro no</text><text x="18" y="562">pulso direito.</text><rect class="n-a" x="204" y="458" width="188" height="114" rx="7"/><text x="214" y="477" class="t-s t-b">NÃO, MAS DESCONFORTO OU</text><text x="214" y="492" class="t-s t-b">SpO2 BAIXA</text><text x="214" y="509" class="t-b">CPAP 5–6 cmH2O</text><text x="214" y="526">&lt;34 sem: indicar. ≥34</text><text x="214" y="543">sem: só se a SpO2 estiver</text><text x="214" y="560">abaixo do alvo.</text><path class="ln" d="M200 572L200 592" marker-end="url(#fig-e1-m)"/><text x="206" y="586" class="t-s t-b">VPP · 30 s</text><rect class="n-q" x="8" y="594" width="384" height="82" rx="7"/><text x="18" y="615" class="t-b">FC &lt;100 após 30 s de VPP?</text><text x="18" y="632">Corrigir a técnica (MR. SOPA). Sem resposta: máscara</text><text x="18" y="649">laríngea (≥34 sem e ≥2 kg) ou cânula traqueal; após</text><text x="18" y="666">intubar, O2 60% e titular.</text><path class="ln" d="M200 676L200 696" marker-end="url(#fig-e1-m)"/><text x="206" y="690" class="t-s t-b">30 s</text><rect class="n-d" x="8" y="698" width="384" height="65" rx="7"/><text x="18" y="719" class="t-b">FC &lt;60 após 30 s de VPP efetiva por cânula</text><text x="18" y="736">Massagem 3:1 com dois polegares, O2 100%, por 60 s.</text><text x="18" y="753">Preparar o cateter umbilical.</text><path class="ln" d="M200 763L200 783" marker-end="url(#fig-e1-m)"/><text x="206" y="777" class="t-s t-b">60 s</text><rect class="n-d" x="8" y="785" width="384" height="82" rx="7"/><text x="18" y="806" class="t-b">FC &lt;60 após 60 s de massagem</text><text x="18" y="823">Adrenalina IV 0,02 mg/kg (0,2 mL/kg da solução 0,1</text><text x="18" y="840">mg/mL), a cada 3–5 min. SF 10 mL/kg se perda de sangue</text><text x="18" y="857">ou choque. Procurar pneumotórax e tamponamento.</text><rect class="n-a" x="8" y="877" width="188" height="78" rx="7"/><text x="18" y="896" class="t-s t-b">FC &gt;60</text><text x="18" y="913">Parar a massagem e manter</text><text x="18" y="930">a VPP.</text><rect class="n-a" x="204" y="877" width="188" height="78" rx="7"/><text x="214" y="896" class="t-s t-b">FC ≥100 E RESPIRAÇÃO</text><text x="214" y="911" class="t-s t-b">REGULAR</text><text x="214" y="928">Suspender a VPP; cuidados</text><text x="214" y="945">pós-reanimação.</text><text x="8" y="973" class="t-s t-b">SpO2 pré-ductal alvo</text><rect class="n" x="8" y="977" width="72" height="38" rx="6"/><text x="44" y="992" class="t-s" text-anchor="middle">2 min</text><text x="44" y="1008" class="t-b" text-anchor="middle">65–70%</text><rect class="n" x="86" y="977" width="72" height="38" rx="6"/><text x="122" y="992" class="t-s" text-anchor="middle">3 min</text><text x="122" y="1008" class="t-b" text-anchor="middle">70–75%</text><rect class="n" x="164" y="977" width="72" height="38" rx="6"/><text x="200" y="992" class="t-s" text-anchor="middle">4 min</text><text x="200" y="1008" class="t-b" text-anchor="middle">75–80%</text><rect class="n" x="242" y="977" width="72" height="38" rx="6"/><text x="278" y="992" class="t-s" text-anchor="middle">5 min</text><text x="278" y="1008" class="t-b" text-anchor="middle">80–85%</text><rect class="n" x="320" y="977" width="72" height="38" rx="6"/><text x="356" y="992" class="t-s" text-anchor="middle">10 min</text><text x="356" y="1008" class="t-b" text-anchor="middle">85–95%</text></svg><figcaption><b>Fig. E.1</b> Reanimação neonatal em sala de parto, do nascimento à adrenalina. A FC e a respiração são reavaliadas ao fim de cada bloco. <span class="fig-src">Elaboração própria, a partir das Diretrizes de Reanimação Neonatal da SBP (2026).</span></figcaption></figure>
 <div class="algo">
 <div class="tree">
 <div class="tree-line"><span class="tree-node start">Antes: anamnese materna · material testado · briefing com líder definido · sala 23–25 °C</span></div>
@@ -966,9 +1059,9 @@ body.dz main section:not(#tratamento){display:none}
 
 <div class="sub-title" id="f1-1">F1.1 · Preparo, equipe e briefing (toda sala de parto)</div>
 <ul class="bullets">
-<li><b>Anamnese materna antes de cada nascimento</b>: idade materna (&lt;16 ou &gt;35 anos), obesidade, diabetes, síndromes hipertensivas, infecção/corioamnionite, drogas ilícitas, opioide nas 4 h anteriores, sulfato de magnésio, anestesia geral, IG &lt;39 ou ≥41 sem, gestação múltipla, polidrâmnio/oligoâmnio, aloimunização, hidropsia, malformação, CTG anormal, DPP, placenta prévia, prolapso ou nó de cordão, líquido meconial, cesárea, fórcipe/vácuo, apresentação não cefálica, trabalho de parto &gt;24 h ou período expulsivo &gt;2 h.</li>
+<li><b>Anamnese materna antes de cada nascimento</b>: idade materna (&lt;16 ou &gt;35 anos), obesidade, diabetes, síndromes hipertensivas, infecção/corioamnionite, drogas ilícitas, óbito fetal ou neonatal anterior, ausência de pré-natal, opioide nas 4 h anteriores, sulfato de magnésio, anestesia geral, IG &lt;39 ou ≥41 sem, gestação múltipla, polidrâmnio/oligoâmnio, rotura prematura de membranas (ou rotura &gt;18 h), diminuição da atividade fetal, sangramento no 2º ou 3º trimestre, discrepância entre idade gestacional e peso, aloimunização ou anemia fetal, hidropsia, malformação, CTG anormal, hipertonia uterina, parto taquitócico, DPP, placenta prévia, sangramento intraparto significativo, prolapso, rotura ou nó verdadeiro de cordão, líquido meconial, cesárea, fórcipe/vácuo, apresentação não cefálica, trabalho de parto &gt;24 h ou período expulsivo &gt;2 h.</li>
 <li><b>Equipe</b>: em todo parto, ao menos um profissional cuja única função é o RN e que saiba fazer passos iniciais e VPP com máscara; com fatores de risco, 2–3 profissionais, sendo um médico apto a intubar, massagear e indicar drogas (de preferência pediatra; a SBP recomenda pediatra em todo nascimento); &lt;34 sem: 2–3 profissionais com pediatra apto a todos os procedimentos; gemelares: uma equipe e um material por RN.</li>
-<li><b>Material testado antes</b> com lista de verificação: fonte de calor ligada, sala 23–25 °C, aspirador (80–100 mmHg), balão autoinflável de ~240 mL com reservatório e manômetro, Peça-T com blender e umidificador, máscaras redondas de três tamanhos, máscara laríngea nº 1, laringoscópio com lâminas 00/0/1 (videolaringoscópio opcional), cânulas 2,5/3,0/3,5/4,0, detector de CO2 colorimétrico, monitor de 3 vias com eletrodos neonatais, oxímetro com sensor neonatal, saco plástico 30 × 50 cm, touca dupla, colchão químico, kit de cateterismo umbilical, adrenalina diluída e SF em seringas de 20 mL, relógio com ponteiro de segundos.</li>
+<li><b>Material testado antes</b> com lista de verificação: fonte de calor ligada, sala 23–25 °C, aspirador (80–100 mmHg), balão autoinflável de ~240 mL com reservatório e manômetro, Peça-T com blender e umidificador, máscaras redondas de três tamanhos, máscara laríngea nº 1, laringoscópio com lâminas 00/0/1 (videolaringoscópio opcional), cânulas 2,5/3,0/3,5/4,0, detector de CO2 colorimétrico, monitor de 3 vias com eletrodos neonatais, oxímetro com sensor neonatal, saco plástico 30 × 50 cm, touca dupla, colchão químico, kit de cateterismo umbilical, adrenalina diluída e SF em seringas de 20 mL, relógio com ponteiro de segundos. Tudo pronto, testado e ao alcance da mão: depois que a reanimação começa, ninguém sai para buscar ou ajustar material, porque cada etapa dura segundos.</li>
 <li><b>Briefing</b> com obstetrícia, anestesia, enfermagem: plano de manejo do cordão, quem lidera, quem ventila, quem monitora, quem cateteriza; comunicação em alça fechada. O ILCOR 2025 criou declaração de boa prática para o briefing sempre que se antecipa reanimação; após o evento, <b>debriefing</b> estruturado.</li>
 <li><b>Precauções padrão</b> em todo nascimento: higiene das mãos, EPI conforme exposição, descarte seguro de perfurocortantes.</li>
 </ul>
@@ -1183,15 +1276,21 @@ body.dz main section:not(#tratamento){display:none}
 <div class="box evolving"><span class="box-label">EVOLVING</span><div class="box-title">Glicemia após a reanimação: medir em vez de infundir às cegas</div><div class="box-body">A antiga sugestão de glicose IV empírica (2010) foi considerada superada; o ILCOR 2025 pede glicemia precoce e seriada em quem recebeu massagem ou adrenalina, prematuros e EHI, com infusão guiada pelo valor, evitando tanto hipo quanto hiperglicemia.</div></div>
 </div>
 </div>
+<div class="box mudou" id="mudou"><span class="box-label">Mudou desde 2025</span><div class="box-title">O que a apostila de 2025 dizia e o que vale hoje</div><div class="box-body"><ul>
+<li><b>Frequência da VPP.</b> <span class="was">Apostila: 40–60 movimentos/min, por máscara e depois da intubação.</span> Hoje: 30–60/min em qualquer interface, no ritmo "aperta/solta/solta" ou "ocluuui/solta/solta". <span class="ev ev-sbr">SBP 2026</span></li>
+<li><b>O2 inicial na VPP do prematuro.</b> <span class="was">Apostila: começar com 30% e ajustar pela saturação pré-ductal.</span> Hoje: &lt;34 sem começa com 60%; ≥34 sem segue em ar ambiente; ajuste de 20% a cada 30 s pela SpO2 alvo. <span class="ev ev-sbr">SBP 2026 &lt;34 sem</span></li>
+<li><b>O2 depois da intubação.</b> <span class="was">Apostila: manter a mesma concentração usada na máscara.</span> Hoje: logo após intubar, VPP com O2 a 60% e titulação pela SpO2 pré-ductal, mesmo no ≥34 sem que vinha em ar ambiente. <span class="ev ev-sbr">SBP 2026</span></li>
+<li><b>Apgar baixo e asfixia.</b> <span class="was">Apostila: em teoria, escore baixo indica asfixia e escore alto a afasta.</span> Hoje: o Apgar registra a resposta à reanimação e tem valor populacional; não indica procedimento nem fecha asfixia, que exige acidose, encefalopatia e disfunção de órgãos. <span class="ev ev-sbr">SBP 2026</span></li>
+<li><b>Fluxograma do ≥34 semanas.</b> <span class="was">Apostila: fluxograma SBP de maio de 2022.</span> Hoje: versão de junho de 2026, com estímulo tátil no dorso por ~15 s antes de clampear o RN sem boa vitalidade, ordenha de cordão intacto como opção e SpO2 alvo minuto a minuto (65–70% aos 2 min até 85–95% aos 10 min). <span class="ev ev-sbr">SBP 2026</span></li>
+</ul></div></div>
 </section>
 
 </div>
 </main>
-
 <footer>
 <div class="wrap">
 <div class="foot">
-<div><div class="foot-author">@dr.lorencato</div><div class="foot-meta">Reanimação e Transição Neonatal · Pocket Handbook Elite · v5.2 · Neonatologia · PD01</div></div>
+<div><div class="foot-author">@dr.lorencato</div><div class="foot-meta">Reanimação e Transição Neonatal · Pocket Handbook Elite · v6 · Neonatologia · PD01</div></div>
 <div class="foot-mono">Compilação clínica · status clinical_review até signoff humano · fontes conferidas em 2026-10-26</div>
 </div>
 <div class="foot-meta"><b>Bibliografia rastreável</b> (fonte · ano · papel no HP · identificador)
@@ -1212,7 +1311,7 @@ body.dz main section:not(#tratamento){display:none}
 </div>
 </footer>
 <a class="to-top" href="#" aria-label="Voltar ao topo">↑</a>
-<div class="watermark">@dr.lorencato · PD01 Reanimação Neonatal v5.2</div>
+<div class="watermark">@dr.lorencato · PD01 Reanimação Neonatal v6</div>
 <!--hp-f2--><script>(function(){var d=document,M=d.querySelector('main');if(!M)return;
 var SELF='PD01',HP=' CT01 CT02 CT03 CT04 CT05 CT06 CT08 CT10 CV01 CV03 CV04 CV05 CV06 CV07 CV08 EN01 EN02 EN03 EN04 EN06 EN07 GH01 GH02 GH03 GH05 GH06 GH07 GH08 GH09 GH10 GO01 GO02 GO03 GO04 GO09 GO10 GO11 GO12 GO13 GO14 HO01 HO02 HO03 HO04 HO05 HO06 II01 II02 II03 II04 II07 II08 NE01 NE02 NE03 NE04 NE05 NE06 NE07 NE08 NU01 NU02 NU03 NU04 NU05 OE01 OE02 PC01 PC02 PC03 PC04 PC05 PC06 PD01 PD02 PD03 PD04 PD05 PD06 PD07 PD08 PD09 PD10 RD01 RD02 RD03 RD04 RD05 RD07 RP01 RP02 RP03 RP04 ';
 var SK='A,H1,H2,H3,SCRIPT,STYLE,NAV,.card-num,.card-eyebrow,.sub-title,.disease-tag,.toc';
@@ -1244,5 +1343,68 @@ if(bd)tg(bd,function(on){d.body.classList.toggle('dz',on);if(on)d.getElementById
 if(bo)tg(bo,function(on){M.querySelectorAll('details').forEach(function(x){x.open=on})});
 var P=[];addEventListener('beforeprint',function(){P=[];M.querySelectorAll('details:not([open])').forEach(function(x){P.push(x);x.open=true})});
 addEventListener('afterprint',function(){P.forEach(function(x){x.open=false})});
-})();</script><!--/hp-f2--></body>
+})();</script><!--/hp-f2--><!--hp-v6--><script>(function(){var d=document,M=d.querySelector('main'),B=d.body;if(!M)return;
+var W=M.querySelector('.wrap')||M,ID='PD01',K='hp6:'+ID;
+function top(y){try{scrollTo({top:y,left:0,behavior:'instant'})}catch(e){scrollTo(0,y)}}function into(el){try{el.scrollIntoView({behavior:'instant',block:'start'})}catch(e){el.scrollIntoView()}}
+try{history.scrollRestoration='manual'}catch(e){}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+/* figuras: ampliar */
+M.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('.fig>svg,.fig>img');if(!g)return;
+var z=d.createElement('div'),c=d.createElement('div'),x=d.createElement('button');z.className='fig-z';x.className='fig-zx';x.textContent='×';x.setAttribute('aria-label','Fechar figura');
+c.appendChild(g.cloneNode(true));z.appendChild(c);
+function f(){z.remove();x.remove();d.removeEventListener('keydown',k)}function k(e){if(e.key==='Escape')f()}
+c.addEventListener('click',function(e){e.stopPropagation();z.classList.toggle('x2')});z.addEventListener('click',f);x.addEventListener('click',f);d.addEventListener('keydown',k);
+B.appendChild(z);B.appendChild(x)});
+/* capítulos */
+var S=[].slice.call(W.children).filter(function(e){return e.tagName==='SECTION'&&e.id});if(S.length<3)return;
+var H=[].slice.call(W.children).filter(function(e){return e.tagName!=='SECTION'});
+var chips={};d.querySelectorAll('.toc-chip[href^="#"]').forEach(function(a){chips[a.getAttribute('href').slice(1)]=a});
+function nome(a){var n=a.querySelector('.toc-chip-num');return{n:n?n.textContent:'',t:a.textContent.slice(n?n.textContent.length:0)}}
+var C=[{els:H,n:'0',t:'Início',id:''}];S.forEach(function(s){var a=chips[s.id],x=a?nome(a):{n:'',t:s.id};C.push({els:[s],n:x.n,t:x.t,id:s.id})});
+var cur=0,bar=d.createElement('div'),menu=null;bar.className='capbar';
+bar.innerHTML='<i></i><button class="cb-p" type="button"></button><button class="cb-m" type="button" aria-haspopup="true"></button><button class="cb-n" type="button"></button>';
+B.appendChild(bar);var bp=bar.children[1],bm=bar.children[2],bn=bar.children[3],pg=bar.children[0];
+function lab(c,dir){return'<small>'+dir+'</small>'+(c.n&&c.n!=='0'?c.n+' · ':'')+c.t}
+function show(i,keep){cur=Math.max(0,Math.min(C.length-1,i));C.forEach(function(c,j){c.els.forEach(function(e){e.classList.toggle('c-off',j!==cur)})});
+for(var k in chips)chips[k].classList.remove('on');var c=C[cur];if(chips[c.id])chips[c.id].classList.add('on');if(cur===0&&chips.pocket)chips.pocket.classList.add('on');
+bp.disabled=cur===0;bn.disabled=cur===C.length-1;bp.innerHTML=cur?lab(C[cur-1],'‹ anterior'):'';bn.innerHTML=cur<C.length-1?lab(C[cur+1],'próximo ›'):'';
+bm.innerHTML='<small>'+(cur+1)+' / '+C.length+'</small>'+(c.n&&c.n!=='0'?c.n+' · ':'')+c.t+' ▾';
+var ch=chips[c.id]||(cur===0&&chips.pocket),ti=ch&&ch.parentNode;if(ti&&ti.scrollWidth>ti.clientWidth)ti.scrollLeft=Math.max(0,ch.offsetLeft-ti.clientWidth/2+ch.offsetWidth/2);
+if(!keep)top(0);save()}
+function cap(el){for(var i=0;i<C.length;i++)for(var j=0;j<C[i].els.length;j++)if(C[i].els[j].contains(el))return i;return-1}
+function go(id,push){var el=d.getElementById(id);if(!el)return false;var i=cap(el);if(i<0)return false;if(B.classList.contains('cap')){show(i,true)}
+if(S.indexOf(el)>=0&&B.classList.contains('cap'))top(0);else into(el);
+if(push)try{history.pushState(null,'','#'+id)}catch(e){}return true}
+var st;function save(){clearTimeout(st);st=setTimeout(function(){ls(K,cur+':'+Math.round(scrollY))},250)}
+function prog(){var h=d.documentElement.scrollHeight-innerHeight;pg.style.width=(h>0?Math.min(100,scrollY/h*100):100)+'%';save()}
+addEventListener('scroll',prog,{passive:true});
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||!B.classList.contains('cap'))return;
+var id=a.getAttribute('href').slice(1);if(!id)return;if(menu){menu.remove();menu=null}
+try{history.replaceState({c:cur,y:Math.round(scrollY)},'')}catch(x){}if(go(id,true))e.preventDefault()});
+/* voltar devolve ao ponto de onde a remissão saiu */
+var pop=0;addEventListener('hashchange',function(){if(Date.now()-pop<400)return;if(location.hash)go(location.hash.slice(1))});
+addEventListener('popstate',function(e){var s=e.state;if(s&&s.c!=null&&B.classList.contains('cap')){pop=Date.now();show(s.c,true);setTimeout(function(){top(s.y)},30)}
+else if(location.hash)go(location.hash.slice(1));else if(B.classList.contains('cap'))show(0)});
+bp.addEventListener('click',function(){show(cur-1)});bn.addEventListener('click',function(){show(cur+1)});
+bm.addEventListener('click',function(e){e.stopPropagation();if(menu){menu.remove();menu=null;return}
+menu=d.createElement('div');menu.className='cap-menu';
+C.forEach(function(c,i){var a=d.createElement('a');a.href='#';a.innerHTML='<b>'+c.n+'</b>'+c.t;if(i===cur)a.className='on';
+a.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();menu.remove();menu=null;show(i)});menu.appendChild(a)});
+menu.appendChild(d.createElement('hr'));var m=d.createElement('a');m.href='#';m.innerHTML='<b>≡</b>Ler contínuo (sem capítulos)';
+m.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();menu.remove();menu=null;modo(false);ls('hp6:modo','c')});menu.appendChild(m);B.appendChild(menu)});
+d.addEventListener('click',function(){if(menu){menu.remove();menu=null}});
+function modo(on){B.classList.toggle('cap',on);if(on)show(cur,true);else{var y=C[cur].els[0];y&&cur&&into(y)}}
+/* busca e "só doses" da fase 2 atravessam capítulos */
+var q=d.querySelector('.hp-q');if(q)q.addEventListener('input',function(){B.classList.toggle('cap-all',q.value.trim().length>=2)});
+var dz=d.querySelector('.hp-dz');if(dz)dz.addEventListener('click',function(){if(B.classList.contains('cap')&&dz.getAttribute('aria-pressed')==='true')go('tratamento')});
+var tools=d.querySelector('.hp-tools');if(tools){var bc=d.createElement('button');bc.type='button';bc.className='hp-b hp-cap';bc.textContent='Capítulos';tools.insertBefore(bc,tools.querySelector('.hp-n'));
+bc.addEventListener('click',function(){var on=!B.classList.contains('cap');modo(on);ls('hp6:modo',on?'k':'c');bc.setAttribute('aria-pressed',on)})}
+addEventListener('beforeprint',function(){B.classList.add('cap-all')});addEventListener('afterprint',function(){B.classList.remove('cap-all')});
+/* início: modo salvo, âncora da URL ou retomada */
+var on=ls('hp6:modo')!=='c';B.classList.toggle('cap',on);if(tools)tools.querySelector('.hp-cap').setAttribute('aria-pressed',on);
+var h=location.hash.slice(1),r=(ls(K)||'').split(':');
+if(h&&d.getElementById(h)){if(on)show(Math.max(0,cap(d.getElementById(h))),true);setTimeout(function(){go(h)},60)}
+else if(on){show(+r[0]||0,true);if(+r[1])setTimeout(function(){top(+r[1])},60)}
+prog();
+})();</script><!--/hp-v6--></body>
 </html>
